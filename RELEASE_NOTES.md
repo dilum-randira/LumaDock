@@ -1,7 +1,3 @@
-First portable preview for Windows 11 x64.
+Portable Windows 11 x64 preview based on Smooth v0.5.0 under GPLv3. Includes the glass bar, Start, media controls, customizable panels and settings. Clipboard history, taskbar replacement and shortcut overrides are opt-in. AI file readers, self-updates and installation are removed.
 
-- Floating taskbar, app launcher, window switching, clock, battery status and Windows settings shortcuts.
-- The original taskbar stays visible. No installation, admin access, automatic startup, clipboard monitoring or global keyboard hooks.
-- Compiled with LLVM-MinGW. This build is unsigned and has not been runtime-tested on Windows. Scan it with Defender and never bypass a warning.
-
-Download LumaDock.exe, or download the ZIP for the executable, source and SHA-256 checksum. Right-click the dock and choose Exit LumaDock to close it.
+Use --try for a side-by-side preview. Settings → About → Quit exits. Local settings remain in %LOCALAPPDATA%\LumaDock. Unsigned. Scan locally and do not override security warnings. Interactive Windows 11 behavior has not been fully tested. Source and licenses are included in the source ZIP.

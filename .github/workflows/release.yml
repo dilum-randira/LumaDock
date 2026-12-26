@@ -1,54 +1,76 @@
-name: Build and release LumaDock
+name: LumaDock Windows preview
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: lumadock-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
-  build:
-    runs-on: ubuntu-24.04
+  windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile Windows x64 executable
-        run: bash scripts/build.sh
-      - name: Inspect imports
-        run: objdump -p dist/LumaDock.exe | grep 'DLL Name'
+        with:
+          persist-credentials: false
+      - name: Restore project icon
+        run: |
+          [IO.File]::WriteAllBytes("$PWD/crates/shell/res/smooth.ico",[Convert]::FromBase64String((Get-Content icon.ico.base64 -Raw)))
+      - run: cargo test --workspace --locked
+      - run: cargo build --release --locked -p smooth-shell
+      - name: Test version on Windows
+        shell: bash
+        run: |
+          version=$(awk -F'"' '/^version = /{print $2;exit}' Cargo.toml)
+          test "$(target/release/LumaDock.exe --version | tr -d '\r')" = "LumaDock $version"
       - uses: actions/upload-artifact@v4
         with:
-          name: lumadock-windows-x64
-          path: dist/
+          name: windows-build
+          path: target/release/LumaDock.exe
           if-no-files-found: error
+  scan:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-build
+          path: dist
+      - name: Scan with ClamAV
+        run: |
+          set -o pipefail
+          docker run --rm --network none -v "$PWD/dist:/scan:ro" --entrypoint clamscan clamav/clamav:stable /scan/LumaDock.exe | tee scan.txt
+          sha256sum dist/LumaDock.exe >> scan.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-result
+          path: scan.txt
   release:
+    needs: scan
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: lumadock-windows-x64
-          path: dist/
-      - name: Publish version if it does not already exist
-        env:
+          name: windows-build
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: scan-result
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="$(cat VERSION)"
+          version=$(awk -F'"' '/^version = /{print $2;exit}' Cargo.toml)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          tag="v$version"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $tag already exists. Increment VERSION for a new release."
-            exit 0
-          fi
-          (cd dist && sha256sum --check SHA256SUMS.txt)
-          gh release create "$tag" dist/LumaDock.exe "dist/LumaDock-$version.zip" dist/SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "LumaDock $version (preview)" --prerelease \
-            --notes-file RELEASE_NOTES.md
+          if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
+          tail -1 scan.txt | sha256sum -c -
+          git archive --format=zip --prefix=LumaDock/ -o dist/LumaDock-source.zip HEAD
+          cp LICENSE NOTICE.md README.md scan.txt dist/
+          (cd dist && sha256sum LumaDock.exe LumaDock-source.zip > SHA256SUMS.txt)
+          gh release create "v$version" dist/* --target "$GITHUB_SHA" --prerelease --title "LumaDock $version preview" --notes-file RELEASE_NOTES.md

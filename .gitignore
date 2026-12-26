@@ -1,5 +1,3 @@
+/target/
+/crates/shell/res/smooth.ico
 /dist/
-/.toolchain/
-/.toolchain.tar.xz
-/src/icon.ico
-/src/resources.o

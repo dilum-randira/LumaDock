@@ -1,32 +1,25 @@
-# LumaDock
+# LumaDock 0.2.0
 
-An independent, portable Windows 11 desktop companion written in C with native Win32 APIs.
+A portable Windows 11 x64 desktop shell derived from [Smooth](https://github.com/fursonek/smooth). See [attribution and changes](NOTICE.md) and [GPLv3](LICENSE). The earlier C prototype remains in the v0.1.0 tag.
 
-## Current features
+## Try it
 
-- Rounded floating dock with open-window buttons
-- App launcher and window list
-- Local clock and battery percentage
-- Quick links to Windows settings
+Download the preview from [Releases](https://github.com/dilum-randira/LumaDock/releases). Verify SHA256SUMS.txt with Get-FileHash and scan locally. This unsigned preview may trigger antivirus warnings. Leave protections enabled and stop if flagged.
 
-The dock keeps the original Windows taskbar visible. It requires no installation or administrator access. There are no global keyboard hooks, clipboard monitoring, automatic updates or automatic startup. The launcher opens the browser only when requested. Settings links use native Windows pages. The preview does not implement every feature of a full replacement shell.
+Run `LumaDock.exe --try` alongside Windows without replacing the taskbar or taking over keyboard shortcuts. Normal launch also defaults to keeping the Windows taskbar and shortcuts. Customize the glass, tint, theme, bar layout, panels, media and Start menu in Settings. Quit through Settings → About → Quit or run `LumaDock.exe --quit`. If needed, use `LumaDock.exe --restore` to bring the Windows taskbar back.
 
-## Download and run
+## Privacy
 
-Find the executable or ZIP in GitHub Releases. Scan the executable using Microsoft Defender before opening it. The preview is unsigned and has not been runtime-tested on Windows. Do not bypass antivirus warnings. Right-click the dock and choose **Exit LumaDock** to close it. To remove it, delete the portable executable.
+No installation, startup entry, self-update, Claude integration or reading of Codex or T3 session files. Clipboard history, screenshot offers and login-code suggestions start off. Enabling history can store sensitive copied material. Settings, notes, activity and caches can remain in %LOCALAPPDATA%\LumaDock after exit. Back up anything you need before clearing this folder. Windows notifications, media, window titles and app usage can be processed locally. Weather uses Open-Meteo when configured. Calendar feeds and GitHub contributions use the addresses or username you supply. Browser searches open externally. A helper process supports taskbar recovery in normal mode.
 
-## Build
+## Build and verification
 
-From Linux with Bash, curl, Python 3, file and standard GNU tools:
+Use a Windows x64 machine with stable Rust (MSVC), Visual Studio C++ build tools and Windows SDK. In PowerShell run
 
-```sh
-bash scripts/build.sh
+```powershell
+[IO.File]::WriteAllBytes("$PWD/crates/shell/res/smooth.ico",[Convert]::FromBase64String((Get-Content icon.ico.base64 -Raw)))
+cargo test --workspace --locked
+cargo build --release --locked -p smooth-shell
 ```
 
-The script downloads a pinned LLVM-MinGW toolchain and checks its SHA-256, or uses an existing toolchain provided through the absolute path in LLVM_MINGW_DIR. It creates the Windows x64 binary, ZIP and checksum in dist/.
-
-## Release process
-
-GitHub Actions builds main and pull requests. After a successful build on main, the workflow publishes a prerelease for the version in VERSION if that release does not already exist. For each new release, increment VERSION, update the version resource and release notes, then push the changes to main. Existing published versions are not overwritten.
-
-The source is independently authored. No Smooth code is included.
+Output is target/release/LumaDock.exe. CI tests the workspace and version command on Windows, checks the packaged binary with ClamAV, and publishes a prerelease only after success. These checks cannot guarantee safety or full interactive compatibility. To publish a new version, update Cargo.toml, Cargo.lock and RELEASE_NOTES.md together.
