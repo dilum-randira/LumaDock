@@ -34,8 +34,8 @@ jobs:
           & $compiler "/DDockVersion=$version" setup.iss
           if ($LASTEXITCODE) { throw "Packaging failed" }
           $dir = "$env:LOCALAPPDATA\Programs\LumaDock"
-          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-          function Read-Startup { Get-ItemPropertyValue $key LumaDock -ErrorAction SilentlyContinue }
+          $key = 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run'
+          function Read-Startup { [Microsoft.Win32.Registry]::GetValue($key, 'LumaDock', $null) }
           function Invoke-Package($file, $options) {
             $proc = Start-Process -FilePath $file -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART $options" -Wait -PassThru
             if ($proc.ExitCode) { throw "Package failed $($proc.ExitCode)" }
