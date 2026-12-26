@@ -1,18 +1,23 @@
+# LumaDock 0.4.0
+
+A customizable glass dock for Windows 11 x64. Choose **one** edition.
+
+| Download | Size | Which should I choose? |
+| --- | ---: | --- |
+| **[Download Setup (.exe)](https://github.com/dilum-randira/LumaDock/releases/download/v0.4.0/LumaDock-Setup.exe)** | 3.06 MB | Recommended for everyday use. Installs for your account with a Start menu shortcut and a standard uninstaller. |
+| **[Download Portable (.exe)](https://github.com/dilum-randira/LumaDock/releases/download/v0.4.0/LumaDock-Portable.exe)** | 3.34 MB | Run directly from a folder you choose. No installation needed. |
+
+Both editions support optional **Start with Windows**. Quit any running copy before switching or updating.
+
+This preview is unsigned. Verify the [SHA-256 checksums](https://github.com/dilum-randira/LumaDock/releases/download/v0.4.0/SHA256SUMS.txt) with `Get-FileHash` and scan locally. Keep antivirus protection enabled and stop if flagged.
+
+[Release notes](https://github.com/dilum-randira/LumaDock/releases/tag/v0.4.0) · [License](LICENSE) · [Project notices](NOTICE.md)
+
 <img width="1672" height="941" alt="LumaDock_ Make Windows Yours" src="https://github.com/user-attachments/assets/c4b53750-50d6-4027-a7e9-bf71b3bbffc4" />
 
 <img width="960" height="480" alt="lumadock-ad-demo" src="https://github.com/user-attachments/assets/b147f629-14dd-4848-b6d0-33386b674c5b" />
 
-# LumaDock 0.4.0
-
-LumaDock is a portable glass dock for Windows 11 x64. Launch apps, adjust brightness and volume, and control media from your desktop. Customize the layout, tint and panels in Settings.
-
-[Download the preview](https://github.com/dilum-randira/LumaDock/releases/tag/v0.4.0) · [License](LICENSE) · [Project notices](NOTICE.md)
-
-## Try it
-
-Download the preview from [Releases](https://github.com/dilum-randira/LumaDock/releases). Verify SHA256SUMS.txt with Get-FileHash and scan locally. This unsigned preview may trigger antivirus warnings. Leave protections enabled and stop if flagged.
-
-Choose **one** download. Quit any running copy before switching or updating.
+## Getting started
 
 - **LumaDock-Setup.exe** installs for your Windows account with a Start menu shortcut. Desktop shortcut and sign-in launch are optional. Quit before removing it through Windows Installed apps.
 - **LumaDock-Portable.exe** runs from a folder you choose. Disable startup before moving or deleting it. Use the portable filename for the commands below.
