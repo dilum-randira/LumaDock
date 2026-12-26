@@ -386,7 +386,7 @@ fn rows(l: &mut List, p: Page) {
         }
         Page::About => {
             l.section(smooth_core::APP);
-            l.note("LumaDock 0.2.0 • Based on Smooth by fursonek and contributors.");
+            l.note("LumaDock 0.3.0");
             l.button("Manual updates", "Open GitHub Releases", "Releases", Act::Url("https://github.com/dilum-randira/LumaDock/releases".into()));
             l.note(tr("Free software under the GPL 3.0 licence. An independent project, not connected with Microsoft."));
             l.button(tr("Quit"), tr("The Windows taskbar comes back at once"), tr("Quit"), Act::Quit);

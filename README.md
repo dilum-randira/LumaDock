@@ -4,7 +4,7 @@
 
 
 
-# LumaDock 0.2.0
+# LumaDock 0.3.0
 
 A portable Windows 11 x64 desktop shell derived from [Smooth](https://github.com/fursonek/smooth). See [attribution and changes](NOTICE.md) and [GPLv3](LICENSE). The earlier C prototype remains in the v0.1.0 tag.
 
