@@ -2,17 +2,17 @@
 
 <img width="960" height="480" alt="lumadock-ad-demo" src="https://github.com/user-attachments/assets/b147f629-14dd-4848-b6d0-33386b674c5b" />
 
-
-
 # LumaDock 0.3.0
 
-A portable Windows 11 x64 desktop shell derived from [Smooth](https://github.com/fursonek/smooth). See [attribution and changes](NOTICE.md) and [GPLv3](LICENSE). The earlier C prototype remains in the v0.1.0 tag.
+LumaDock is a portable glass dock for Windows 11 x64. Launch apps, adjust brightness and volume, and control media from your desktop. Customize the layout, tint and panels in Settings.
+
+[Download the preview](https://github.com/dilum-randira/LumaDock/releases/tag/v0.3.0) · [License](LICENSE) · [Project notices](NOTICE.md)
 
 ## Try it
 
 Download the preview from [Releases](https://github.com/dilum-randira/LumaDock/releases). Verify SHA256SUMS.txt with Get-FileHash and scan locally. This unsigned preview may trigger antivirus warnings. Leave protections enabled and stop if flagged.
 
-Run `LumaDock.exe --try` alongside Windows without replacing the taskbar or taking over keyboard shortcuts. Normal launch also defaults to keeping the Windows taskbar and shortcuts. Customize the glass, tint, theme, bar layout, panels, media and Start menu in Settings. Quit through Settings → About → Quit or run `LumaDock.exe --quit`. If needed, use `LumaDock.exe --restore` to bring the Windows taskbar back.
+Run `LumaDock.exe --try` alongside Windows without replacing the taskbar or taking over keyboard shortcuts. Normal launch also defaults to keeping the Windows taskbar and shortcuts. Quit through Settings → About → Quit or run `LumaDock.exe --quit`. If needed, use `LumaDock.exe --restore` to bring the Windows taskbar back.
 
 ## Privacy
 
@@ -20,12 +20,18 @@ No installation, startup entry, self-update, Claude integration or reading of Co
 
 ## Build and verification
 
-Use a Windows x64 machine with stable Rust (MSVC), Visual Studio C++ build tools and Windows SDK. In PowerShell run
+Use a Windows x64 machine with stable Rust (MSVC), Visual Studio C++ build tools and Windows SDK. From the repository root, run the **Restore project icon** PowerShell command in the [Windows build workflow](.github/workflows/release.yml). Then run
 
 ```powershell
-[IO.File]::WriteAllBytes("$PWD/crates/shell/res/smooth.ico",[Convert]::FromBase64String((Get-Content icon.ico.base64 -Raw)))
 cargo test --workspace --locked
-cargo build --release --locked -p smooth-shell
+cargo build --release --locked --bin LumaDock
+```
+
+Output is target/release/LumaDock.exe. CI tests the workspace and version command on Windows, checks the packaged binary with ClamAV, and publishes a prerelease only after success. These checks cannot guarantee safety or full interactive compatibility. To publish a new version, update Cargo.toml, Cargo.lock and RELEASE_NOTES.md together.
+, '').ico"
+[IO.File]::WriteAllBytes($icon,[Convert]::FromBase64String((Get-Content icon.ico.base64 -Raw)))
+cargo test --workspace --locked
+cargo build --release --locked --bin LumaDock
 ```
 
 Output is target/release/LumaDock.exe. CI tests the workspace and version command on Windows, checks the packaged binary with ClamAV, and publishes a prerelease only after success. These checks cannot guarantee safety or full interactive compatibility. To publish a new version, update Cargo.toml, Cargo.lock and RELEASE_NOTES.md together.
