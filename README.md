@@ -1,5 +1,8 @@
 <img width="1672" height="941" alt="LumaDock_ Make Windows Yours" src="https://github.com/user-attachments/assets/c4b53750-50d6-4027-a7e9-bf71b3bbffc4" />
 
+<img width="960" height="480" alt="lumadock-ad-demo" src="https://github.com/user-attachments/assets/b147f629-14dd-4848-b6d0-33386b674c5b" />
+
+
 
 # LumaDock 0.2.0
 
