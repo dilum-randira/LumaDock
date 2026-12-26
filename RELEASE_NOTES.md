@@ -1,5 +1,5 @@
-Settings → About now displays just LumaDock 0.3.0 on the version line. No functional changes since v0.2.0. Attribution remains in NOTICE.md.
+Windows 11 x64 preview. Choose LumaDock-Setup.exe for a per-user install or LumaDock-Portable.exe for standalone use. Quit the previous copy first.
 
-Portable Windows 11 x64 preview based on Smooth v0.5.0 under GPLv3. Includes the glass bar, Start, media controls, customizable panels and settings. Clipboard history, taskbar replacement and shortcut overrides are opt-in. AI file readers, self-updates and installation are removed.
+Enable Settings → General → Start with Windows to launch at sign-in. Startup is opt-in. Enable Replace the taskbar separately. The two editions share preferences. Uninstall keeps local settings.
 
-Use --try for a side-by-side preview. Settings → About → Quit exits. Local settings remain in %LOCALAPPDATA%\LumaDock. Unsigned. Scan locally and do not override security warnings. Interactive Windows 11 behavior has not been fully tested. Source and licenses are included in the source ZIP.
+Unsigned preview. Check SHA256SUMS.txt and scan locally. Do not override security warnings. See sizes.txt for measured sizes and NOTICE.md for attribution.

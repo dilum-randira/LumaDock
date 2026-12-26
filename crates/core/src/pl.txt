@@ -504,3 +504,6 @@ They wait in the pill for a moment, to be dragged where you need them = Czekają
 
 Copied secrets may be stored locally. Leave off for privacy. = Skopiowane poufne dane mogą zostać zapisane lokalnie. Dla prywatności pozostaw tę opcję wyłączoną.
 Optional connections: weather (Open-Meteo), calendars at the addresses you add, public contributions from GitHub. Web searches open in your browser. = Opcjonalne połączenia obejmują pogodę (Open-Meteo), kalendarze z dodanych adresów i publiczną aktywność na GitHubie. Wyszukiwanie otwiera się w przeglądarce.
+
+Start with Windows = Uruchom z systemem Windows
+Launch this copy when you sign in = Uruchom tę kopię po zalogowaniu

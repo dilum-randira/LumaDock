@@ -2,21 +2,28 @@
 
 <img width="960" height="480" alt="lumadock-ad-demo" src="https://github.com/user-attachments/assets/b147f629-14dd-4848-b6d0-33386b674c5b" />
 
-# LumaDock 0.3.0
+# LumaDock 0.4.0
 
 LumaDock is a portable glass dock for Windows 11 x64. Launch apps, adjust brightness and volume, and control media from your desktop. Customize the layout, tint and panels in Settings.
 
-[Download the preview](https://github.com/dilum-randira/LumaDock/releases/tag/v0.3.0) · [License](LICENSE) · [Project notices](NOTICE.md)
+[Download the preview](https://github.com/dilum-randira/LumaDock/releases/tag/v0.4.0) · [License](LICENSE) · [Project notices](NOTICE.md)
 
 ## Try it
 
 Download the preview from [Releases](https://github.com/dilum-randira/LumaDock/releases). Verify SHA256SUMS.txt with Get-FileHash and scan locally. This unsigned preview may trigger antivirus warnings. Leave protections enabled and stop if flagged.
 
+Choose **one** download. Quit any running copy before switching or updating.
+
+- **LumaDock-Setup.exe** installs for your Windows account with a Start menu shortcut. Desktop shortcut and sign-in launch are optional. Quit before removing it through Windows Installed apps.
+- **LumaDock-Portable.exe** runs from a folder you choose. Disable startup before moving or deleting it. Use the portable filename for the commands below.
+
+In **Settings → General**, enable **Start with Windows** to launch at sign-in. This is off on a fresh setup. Both editions share settings and one per-user startup entry. Enabling one replaces the other. Upgrades preserve existing registration. Windows Startup Apps can disable launch independently. Turn on **Replace the taskbar** separately if desired.
+
 Run `LumaDock.exe --try` alongside Windows without replacing the taskbar or taking over keyboard shortcuts. Normal launch also defaults to keeping the Windows taskbar and shortcuts. Quit through Settings → About → Quit or run `LumaDock.exe --quit`. If needed, use `LumaDock.exe --restore` to bring the Windows taskbar back.
 
 ## Privacy
 
-No installation, startup entry, self-update, Claude integration or reading of Codex or T3 session files. Clipboard history, screenshot offers and login-code suggestions start off. Enabling history can store sensitive copied material. Settings, notes, activity and caches can remain in %LOCALAPPDATA%\LumaDock after exit. Back up anything you need before clearing this folder. Windows notifications, media, window titles and app usage can be processed locally. Weather uses Open-Meteo when configured. Calendar feeds and GitHub contributions use the addresses or username you supply. Browser searches open externally. A helper process supports taskbar recovery in normal mode.
+No automatic updates, Claude integration or reading of Codex or T3 session files. Clipboard history, screenshot offers and login-code suggestions start off. Enabling history can store sensitive copied material. Settings, notes, activity and caches can remain in %LOCALAPPDATA%\LumaDock after exit or uninstall. Back up anything you need before clearing this folder. Windows notifications, media, window titles and app usage can be processed locally. Weather uses Open-Meteo when configured. Calendar feeds and GitHub contributions use the addresses or username you supply. Browser searches open externally. A helper process supports taskbar recovery in normal mode.
 
 ## Build and verification
 
