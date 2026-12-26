@@ -1,0 +1,54 @@
+name: Build and release LumaDock
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lumadock-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Windows x64 executable
+        run: bash scripts/build.sh
+      - name: Inspect imports
+        run: objdump -p dist/LumaDock.exe | grep 'DLL Name'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumadock-windows-x64
+          path: dist/
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lumadock-windows-x64
+          path: dist/
+      - name: Publish version if it does not already exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Increment VERSION for a new release."
+            exit 0
+          fi
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          gh release create "$tag" dist/LumaDock.exe "dist/LumaDock-$version.zip" dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "LumaDock $version (preview)" --prerelease \
+            --notes-file RELEASE_NOTES.md
