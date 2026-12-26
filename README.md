@@ -20,16 +20,9 @@ No installation, startup entry, self-update, Claude integration or reading of Co
 
 ## Build and verification
 
-Use a Windows x64 machine with stable Rust (MSVC), Visual Studio C++ build tools and Windows SDK. From the repository root, run the **Restore project icon** PowerShell command in the [Windows build workflow](.github/workflows/release.yml). Then run
+Use Windows x64 with stable Rust (MSVC), Visual Studio C++ build tools and the Windows SDK. From the repository root, run the **Restore project icon** PowerShell command in the [Windows build workflow](.github/workflows/release.yml). Then run
 
 ```powershell
-cargo test --workspace --locked
-cargo build --release --locked --bin LumaDock
-```
-
-Output is target/release/LumaDock.exe. CI tests the workspace and version command on Windows, checks the packaged binary with ClamAV, and publishes a prerelease only after success. These checks cannot guarantee safety or full interactive compatibility. To publish a new version, update Cargo.toml, Cargo.lock and RELEASE_NOTES.md together.
-, '').ico"
-[IO.File]::WriteAllBytes($icon,[Convert]::FromBase64String((Get-Content icon.ico.base64 -Raw)))
 cargo test --workspace --locked
 cargo build --release --locked --bin LumaDock
 ```
